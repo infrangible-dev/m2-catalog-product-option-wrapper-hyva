@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductOptionWrapper\Block\Product\View\Options\Option;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Option $block */
+
+$classes = array_map(
+    fn(string $class): string => $escaper->escapeHtmlAttr($class),
+    $block->getWrapperClasses()
+);
+// without the attribute data-option-id of the base module: Hyvä finds the choices of bundle products with it
+?>
+<div id="product-option-<?= (int)$block->getOptionId() ?>" class="<?= /* @noEscape */ implode(' ', $classes) ?>">
+    <?= /* @noEscape */ $block->getOptionHtml() ?>
+</div>
